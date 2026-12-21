@@ -19,6 +19,9 @@ error_reporting(E_ALL);
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 ini_set('error_log', ML_STORAGE . '/php-errors.log');
+if (PHP_SAPI !== 'cli') {
+    header_remove('X-Powered-By'); // don't tell visitors the PHP version
+}
 
 require __DIR__ . '/helpers.php';
 require __DIR__ . '/i18n.php';

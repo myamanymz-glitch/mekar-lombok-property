@@ -38,7 +38,9 @@ if (!$isLand && (int) $l['bathrooms'] > 0) $facts[] = [t('Bathrooms'), (string) 
 if (!$isLand && (int) $l['year_built'] > 0) $facts[] = [t('Year built'), (string) (int) $l['year_built']];
 if ($l['area_name']) $facts[] = [t('Area'), $l['area_name']];
 
-$mapQ = ($l['lat'] !== null && $l['lng'] !== null) ? $l['lat'] . ',' . $l['lng'] : trim($l['address'] . ' ' . ($l['area_name'] ?? '') . ' Lombok');
+// Public map: coordinates rounded to ~1 km, as the page promises ("approximate area").
+// The exact point stays in the admin and is shared on request.
+$mapQ = ($l['lat'] !== null && $l['lng'] !== null) ? round((float) $l['lat'], 2) . ',' . round((float) $l['lng'], 2) : trim($l['address'] . ' ' . ($l['area_name'] ?? '') . ' Lombok');
 $perAre = $l['price_unit'] === 'per_are' && $land > 0 && (int) $l['price'] > 0;
 $areaIntro = L(['intro_en' => $l['area_intro_en'] ?? '', 'intro_id' => $l['area_intro_id'] ?? ''], 'intro');
 $priceNote = '';
@@ -112,7 +114,7 @@ $jsonLd = [
       <?php endif; ?>
       <?php if ($sold): ?><span class="sold-ribbon"><?= e(availability_label($l)) ?></span><?php endif; ?>
     </div>
-    <script type="application/json" id="galleryData"><?= json_encode(array_map(fn($p) => upload_url($p['file']), $photos), JSON_UNESCAPED_SLASHES) ?></script>
+    <script type="application/json" id="galleryData"><?= json_encode(array_map(fn($p) => upload_url($p['file']), $photos), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 
     <ul class="lt-stats">
       <?php foreach ($stats as [$ic, $val, $lbl]): ?>
@@ -219,4 +221,4 @@ $jsonLd = [
   <button type="button" class="lb-next" aria-label="<?= e(t('Next')) ?>"><svg class="ic"><use href="#i-right"/></svg></button>
 </div>
 
-<script type="application/ld+json"><?= json_encode(array_filter($jsonLd), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/ld+json"><?= json_encode(array_filter($jsonLd), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

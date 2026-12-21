@@ -83,7 +83,7 @@ $current = match ($view) {
   <?php if ($flash): ?><div class="flash flash-<?= e($flash['type']) ?>" role="status"><?= e($flash['msg']) ?></div><?php endif; ?>
   <?= $content ?>
 </main>
-<script>window.ML = { csrf: <?= json_encode(csrf_token()) ?>, base: <?= json_encode(ml_base()) ?>, usdRate: <?= json_encode(usd_rate()) ?>, lang: <?= json_encode(ml_admin_lang()) ?>, i18n: <?= json_encode(ml_admin_js_strings(), JSON_UNESCAPED_UNICODE) ?> };</script>
+<script>window.ML = { csrf: <?= json_encode(csrf_token()) ?>, base: <?= json_encode(ml_base()) ?>, usdRate: <?= json_encode(usd_rate()) ?>, lang: <?= json_encode(ml_admin_lang()) ?>, i18n: <?= json_encode(ml_admin_js_strings(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?> };</script>
 <script src="<?= e(asset('js/admin.js')) ?>" defer></script>
 </body>
 </html>

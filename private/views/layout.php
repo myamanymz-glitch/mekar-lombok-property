@@ -61,7 +61,7 @@ $socials = array_filter(['instagram' => setting('instagram'), 'facebook' => sett
     'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Lombok', 'addressRegion' => 'Nusa Tenggara Barat', 'addressCountry' => 'ID'],
     'areaServed' => 'Lombok, Indonesia',
     'sameAs' => array_values($socials),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php if ($scriptsOn && setting('code_head') !== ''): ?>
 <?= setting('code_head') ?>
 

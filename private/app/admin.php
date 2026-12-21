@@ -25,6 +25,7 @@ function ml_session_start(): void
         session_save_path($dir);
     }
     ini_set('session.gc_maxlifetime', '43200');
+    ini_set('session.use_strict_mode', '1'); // never accept a session id the browser made up
     session_start();
 }
 
@@ -265,23 +266,37 @@ function ml_admin_route(string $sub): void
     ml_admin_render('notfound', [], 'Not found');
 }
 
+/** Minimum password rule, used wherever a password is set. */
+function ml_pw_ok(string $pw): bool
+{
+    return mb_strlen($pw) >= 8;
+}
+
 function ml_admin_login(): void
 {
     $ip = client_ip();
-    ml_q('DELETE FROM login_fails WHERE at < ?', [time() - 900]);
-    $fails = (int) ml_q('SELECT COUNT(*) FROM login_fails WHERE ip = ?', [$ip])->fetchColumn();
-    if ($fails >= 10) {
+    $userKey = 'u:' . mb_substr(mb_strtolower(p('username')), 0, 40);
+    $now = time();
+    ml_q('DELETE FROM login_fails WHERE at < ?', [$now - 900]);
+    // Count this attempt before checking the password, so many parallel guesses are all counted.
+    // Limits per 15 minutes: 10 per visitor, 20 per username (stops guessing from many addresses).
+    ml_q('INSERT INTO login_fails (ip, at) VALUES (?, ?), (?, ?)', [$ip, $now, $userKey, $now]);
+    $byIp = (int) ml_q('SELECT COUNT(*) FROM login_fails WHERE ip = ?', [$ip])->fetchColumn();
+    $byUser = (int) ml_q('SELECT COUNT(*) FROM login_fails WHERE ip = ?', [$userKey])->fetchColumn();
+    if ($byIp > 10 || $byUser > 20) {
         ml_flash('Too many attempts. Please wait 15 minutes and try again.', 'err');
         ml_redirect(admin_url('login'));
     }
     $u = ml_q('SELECT * FROM admins WHERE username = ?', [p('username')])->fetch();
-    if ($u && password_verify((string) ($_POST['password'] ?? ''), $u['pass'])) {
-        ml_q('DELETE FROM login_fails WHERE ip = ?', [$ip]);
+    // Check against a dummy hash when the username does not exist, so the answer takes the same time
+    $hash = $u['pass'] ?? '$2y$10$h7RCtkbqU9t4gRnU4kpFEeFJrWJm3QTx2E0sVWl1WcCkY3Ow8jyZu';
+    if (password_verify((string) ($_POST['password'] ?? ''), $hash) && $u) {
+        ml_q('DELETE FROM login_fails WHERE ip IN (?, ?)', [$ip, $userKey]);
         session_regenerate_id(true);
+        unset($_SESSION['csrf']); // fresh form token after login
         $_SESSION['admin_id'] = (int) $u['id'];
         ml_redirect(admin_url());
     }
-    ml_q('INSERT INTO login_fails (ip, at) VALUES (?, ?)', [$ip, time()]);
     usleep(600000);
     ml_flash('Wrong username or password.', 'err');
     ml_redirect(admin_url('login'));

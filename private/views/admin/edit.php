@@ -6,7 +6,7 @@ $landM2 = (float) $v('land_m2', 0);
 $landUnit = $landM2 >= 10000 && fmod($landM2, 10000) == 0 ? 'ha' : 'are';
 $landVal = $landM2 > 0 ? rtrim(rtrim(number_format($landM2 / ($landUnit === 'ha' ? 10000 : 100), 2, '.', ''), '0'), '.') : '';
 $feats = array_filter(explode(',', (string) $v('features')));
-$num = fn($x) => $x === null || $x === '' ? '' : rtrim(rtrim((string) $x, '0'), '.');
+$num = fn($x) => $x === null || $x === '' ? '' : rtrim(rtrim(number_format((float) $x, 2, '.', ''), '0'), '.'); // 250.0 -> "250", 12.5 -> "12.5"
 ?>
 <div class="page-title">
   <div>

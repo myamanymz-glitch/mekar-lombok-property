@@ -13,6 +13,9 @@ DirectoryIndex index.php
   # Block a "private" folder if it was ever uploaded here by mistake
   RewriteRule ^private(/|$) - [F,L]
 
+  # Block hidden files (for example .DS_Store from a Mac upload); keep .well-known for SSL and site verification
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
   # Pretty URLs: everything that isn't a real file goes to index.php
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
