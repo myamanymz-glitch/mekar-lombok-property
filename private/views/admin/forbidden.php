@@ -1,0 +1,1 @@
+<div class="card"><h2><?= e(at('Admins only')) ?></h2><p class="muted"><?= e(at('Your login is an editor login, so this page is not available. Ask an admin if you need something changed here.')) ?></p><p><a href="<?= e(admin_url()) ?>"><?= e(at('Back to the dashboard')) ?></a></p></div>

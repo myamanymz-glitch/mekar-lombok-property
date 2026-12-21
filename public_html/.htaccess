@@ -1,0 +1,36 @@
+# Mekar Lombok Property - Apache / LiteSpeed
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address per page (better SEO): www.mekarlombokproperty.com -> mekarlombokproperty.com
+  # (http -> https is already forced by Hostinger, so this rule only looks at the host name)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # Block a "private" folder if it was ever uploaded here by mistake
+  RewriteRule ^private(/|$) - [F,L]
+
+  # Pretty URLs: everything that isn't a real file goes to index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico|css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

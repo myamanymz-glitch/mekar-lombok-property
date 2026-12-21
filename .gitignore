@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Live data: never commit (database, logins, logs, uploaded photos)
+private/storage/
+private/backup-*/
+public_html/uploads/
+
+# Demo listing photos (stock images, not ours to redistribute)
+private/demo-photos/
