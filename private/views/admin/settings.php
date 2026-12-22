@@ -47,6 +47,14 @@ $demo = (int) ml_q('SELECT COUNT(*) FROM listings WHERE is_demo = 1')->fetchColu
       <div class="hero-prev"><?php if ($s('hero_image')): ?><img src="<?= e(thumb_url($s('hero_image'))) ?>" alt=""><?php endif; ?></div>
       <label class="f"><span><?= e(at("Big background picture")) ?> <em><?= e(at("wide landscape photo, at least 1920 px")) ?></em></span><input type="file" name="hero_upload" accept="image/*"></label>
     </div>
+    <div class="hero-edit">
+      <div class="hero-prev"><?php if ($s('why_image')): ?><img src="<?= e(thumb_url($s('why_image'))) ?>" alt=""><?php endif; ?></div>
+      <label class="f"><span><?= e(at("Second picture")) ?> <em><?= e(at("“Why us” section and About page")) ?></em></span><input type="file" name="why_upload" accept="image/*"></label>
+    </div>
+    <div class="hero-edit">
+      <div class="hero-prev"><?php if ($s('cta_image')): ?><img src="<?= e(thumb_url($s('cta_image'))) ?>" alt=""><?php endif; ?></div>
+      <label class="f"><span><?= e(at("Bottom banner picture")) ?> <em><?= e(at("a darker photo works best, white text goes on top")) ?></em></span><input type="file" name="cta_upload" accept="image/*"></label>
+    </div>
     <div class="row2">
       <label class="f"><span><?= e(at("Headline (English)")) ?></span><input type="text" name="hero_title_en" value="<?= e($s('hero_title_en')) ?>"></label>
       <label class="f"><span><?= e(at("Headline (Indonesian)")) ?></span><input type="text" name="hero_title_id" value="<?= e($s('hero_title_id')) ?>"></label>

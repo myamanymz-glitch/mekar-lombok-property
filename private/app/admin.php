@@ -594,16 +594,23 @@ function ml_admin_settings_save(): void
             ml_set_setting($k, $v);
         }
     }
-    $f = $_FILES['hero_upload'] ?? null;
-    if ($f && ($f['error'] ?? 4) === UPLOAD_ERR_OK) {
+    // Homepage pictures: big hero, "why us" / About picture, bottom banner
+    foreach (['hero_upload' => 'hero_image', 'why_upload' => 'why_image', 'cta_upload' => 'cta_image'] as $field => $key) {
+        $f = $_FILES[$field] ?? null;
+        if (!$f || !is_array($f) || ($f['error'] ?? 4) !== UPLOAD_ERR_OK) {
+            continue;
+        }
         $file = ml_save_image($f['tmp_name'], 'site', 2200);
-        if ($file) {
-            ml_delete_image(setting('hero_image'));
-            ml_set_setting('hero_image', $file);
-        } else {
+        if (!$file) {
             ml_flash('The hero picture is not a supported image.', 'err');
             ml_redirect(admin_url('settings'));
         }
+        $old = setting($key);
+        // The old picture may still be used by another slot (they all started as the hero picture)
+        if ($old !== '' && !in_array($old, array_map('setting', array_diff(['hero_image', 'why_image', 'cta_image'], [$key])), true)) {
+            ml_delete_image($old);
+        }
+        ml_set_setting($key, $file);
     }
     ml_flash('Settings saved.');
     ml_redirect(admin_url('settings') . (p('tab') !== '' ? '#' . preg_replace('/[^a-z]/', '', p('tab')) : ''));

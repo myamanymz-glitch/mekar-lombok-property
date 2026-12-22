@@ -1,6 +1,6 @@
 <?php
 $siteName = setting('site_name');
-$hero = setting('hero_image');
+$hero = setting('why_image') ?: setting('hero_image');
 $stats = ml_q("SELECT COUNT(*) AS n, SUM(type = 'land') AS land, COUNT(DISTINCT area_id) AS areas FROM listings WHERE published = 1")->fetch();
 ?>
 <section class="page-head">

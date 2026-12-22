@@ -86,8 +86,9 @@ function ml_page_home(): void
     $extra = ml_q("SELECT p.file FROM photos p JOIN listings l ON l.id = p.listing_id
         WHERE l.published = 1 AND l.type <> 'land' AND p.position = 1
         ORDER BY l.featured DESC, l.id LIMIT 2")->fetchAll(PDO::FETCH_COLUMN);
-    $whyImg = $extra[0] ?? ($typeCovers['villa'] ?? '') ?: setting('hero_image');
-    $ctaImg = $extra[1] ?? setting('hero_image');
+    // Pictures chosen in Admin -> Settings come first, then listing photos, then the hero picture
+    $whyImg = setting('why_image') ?: ($extra[0] ?? ($typeCovers['villa'] ?? '') ?: setting('hero_image'));
+    $ctaImg = setting('cta_image') ?: ($extra[1] ?? setting('hero_image'));
 
     ml_render('home', compact('featured', 'land', 'latest', 'counts', 'typeCovers', 'areas', 'whyImg', 'ctaImg'), [
         'title' => setting('site_name') . ' · ' . setting_l('tagline'),
