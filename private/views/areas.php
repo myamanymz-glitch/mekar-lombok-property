@@ -10,12 +10,12 @@
   <div class="container area-grid">
     <?php foreach ($areas as $a): ?>
       <a class="area-big reveal" href="<?= e(url('listings', ['area' => $a['slug']])) ?>">
-        <span class="area-img"><?php if ($a['cover']): ?><img src="<?= e(thumb_url($a['cover'])) ?>" alt="" loading="lazy"><?php else: ?><svg class="brand-mark"><use href="#i-bloom"/></svg><?php endif; ?></span>
+        <span class="area-img"><?php if ($img = area_img($a)): ?><img src="<?= e($img) ?>" alt="<?= e($a['name']) ?>" loading="lazy"><?php else: ?><svg class="brand-mark"><use href="#i-bloom"/></svg><?php endif; ?></span>
         <span class="area-big-body">
           <small><?= e(t($a['region'])) ?></small>
           <strong><?= e($a['name']) ?></strong>
           <span><?= e(L($a, 'intro')) ?></span>
-          <span class="area-count"><?= e(n_listings((int) $a['cnt'])) ?> <svg class="ic"><use href="#i-arrow"/></svg></span>
+          <span class="area-count"><?= e(area_count((int) $a['cnt'])) ?> <svg class="ic"><use href="#i-arrow"/></svg></span>
         </span>
       </a>
     <?php endforeach; ?>

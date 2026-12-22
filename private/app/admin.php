@@ -536,6 +536,7 @@ function ml_admin_areas_save(): void
     $action = p('action');
     $id = (int) p('id');
     if ($action === 'delete' && $id) {
+        ml_delete_image((string) ml_q('SELECT image FROM areas WHERE id = ?', [$id])->fetchColumn());
         ml_q('UPDATE listings SET area_id = NULL WHERE area_id = ?', [$id]);
         ml_q('DELETE FROM areas WHERE id = ?', [$id]);
         ml_flash('Area deleted. Its listings now have no area.');
@@ -557,7 +558,18 @@ function ml_admin_areas_save(): void
         ml_flash('Area saved.');
     } else {
         ml_q('INSERT INTO areas (name, slug, region, intro_en, intro_id, sort) VALUES (?, ?, ?, ?, ?, ?)', $vals);
+        $id = (int) ml_db()->lastInsertId();
         ml_flash('Area added.');
+    }
+    $f = $_FILES['image_upload'] ?? null;
+    if ($id && is_array($f) && ($f['error'] ?? 4) === UPLOAD_ERR_OK) {
+        $file = ml_save_image($f['tmp_name'], 'areas', 1600);
+        if ($file) {
+            ml_delete_image((string) ml_q('SELECT image FROM areas WHERE id = ?', [$id])->fetchColumn());
+            ml_q('UPDATE areas SET image = ? WHERE id = ?', [$file, $id]);
+        } else {
+            ml_flash('The area photo is not a supported image.', 'err');
+        }
     }
     ml_redirect(admin_url('areas'));
 }

@@ -109,6 +109,14 @@ function ml_migrate(PDO $db): void
         }
         $db->exec("INSERT OR REPLACE INTO settings(k, v) VALUES('schema', '2')");
     }
+    if ($ver < 3) {
+        // A photo per area (Admin -> Areas)
+        $cols = array_column($db->query('PRAGMA table_info(areas)')->fetchAll(), 'name');
+        if (!in_array('image', $cols, true)) {
+            $db->exec("ALTER TABLE areas ADD COLUMN image TEXT DEFAULT ''");
+        }
+        $db->exec("INSERT OR REPLACE INTO settings(k, v) VALUES('schema', '3')");
+    }
 }
 
 function ml_settings(bool $reload = false): array

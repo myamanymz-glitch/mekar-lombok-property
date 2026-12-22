@@ -5,7 +5,7 @@
 
 <div class="card">
   <h2><?= e(at("Add an area")) ?></h2>
-  <form method="post" action="<?= e(admin_url('areas')) ?>" class="area-form">
+  <form method="post" action="<?= e(admin_url('areas')) ?>" class="area-form" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <div class="row3">
       <label class="f"><span><?= e(at("Name *")) ?></span><input type="text" name="name" required placeholder="<?= e(at("e.g. Tanjung Aan")) ?>"></label>
@@ -16,6 +16,7 @@
       <label class="f"><span><?= e(at("Short intro (English)")) ?></span><textarea name="intro_en" rows="2"></textarea></label>
       <label class="f"><span><?= e(at("Short intro (Indonesian)")) ?></span><textarea name="intro_id" rows="2"></textarea></label>
     </div>
+    <label class="f"><span><?= e(at("Area photo")) ?> <em><?= e(at("optional, landscape photo of the place")) ?></em></span><input type="file" name="image_upload" accept="image/*"></label>
     <button class="btn btn-primary" type="submit"><?= e(at("Add area")) ?></button>
   </form>
 </div>
@@ -28,9 +29,13 @@
     <span class="pill pill-live"><?= e(at(':n live', [':n' => (int) $a['cnt']])) ?></span>
     <span class="edit-link"><?= e(at("Edit")) ?></span>
   </summary>
-  <form method="post" action="<?= e(admin_url('areas')) ?>">
+  <form method="post" action="<?= e(admin_url('areas')) ?>" enctype="multipart/form-data">
     <?= csrf_field() ?>
     <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
+    <div class="hero-edit">
+      <div class="hero-prev"><?php if ($img = area_img($a)): ?><img src="<?= e($img) ?>" alt=""><?php endif; ?></div>
+      <label class="f"><span><?= e(at("Area photo")) ?> <em><?= e(at("landscape photo of the place; leave empty to keep the current one")) ?></em></span><input type="file" name="image_upload" accept="image/*"></label>
+    </div>
     <div class="row3">
       <label class="f"><span><?= e(at("Name *")) ?></span><input type="text" name="name" required value="<?= e($a['name']) ?>"></label>
       <label class="f"><span><?= e(at("Region")) ?></span><input type="text" name="region" value="<?= e($a['region']) ?>"></label>

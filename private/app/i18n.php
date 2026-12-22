@@ -193,6 +193,7 @@ function ml_dict_id(): array
         'No listings match your search' => 'Belum ada listing yang sesuai',
         'Try fewer filters, or tell us what you need. Many properties are sold before they are published.' => 'Coba kurangi filter, atau beri tahu kami kebutuhan Anda. Banyak properti terjual sebelum sempat ditayangkan.',
         'New listings coming soon' => 'Listing baru segera hadir',
+        'Listings coming soon' => 'Listing segera hadir',
         'We are preparing our next properties. Tell us what you are looking for and we will let you know first.' => 'Kami sedang menyiapkan properti berikutnya. Beri tahu kami apa yang Anda cari, dan Anda yang pertama kami kabari.',
         'Ask us on WhatsApp' => 'Tanya via WhatsApp',
 
@@ -554,6 +555,10 @@ function ml_admin_dict_id(): array
         'Big background picture' => 'Foto latar utama',
         'wide landscape photo, at least 1920 px' => 'foto lanskap lebar, minimal 1920 px',
         'Second picture' => 'Foto kedua',
+        'Area photo' => 'Foto area',
+        'landscape photo of the place; leave empty to keep the current one' => 'foto lanskap tempat ini; kosongkan untuk tetap memakai foto sekarang',
+        'optional, landscape photo of the place' => 'opsional, foto lanskap tempat ini',
+        'The area photo is not a supported image.' => 'Foto area bukan gambar yang didukung.',
         '“Why us” section and About page' => 'bagian “Kenapa kami” dan halaman Tentang',
         'Bottom banner picture' => 'Foto banner bawah',
         'a darker photo works best, white text goes on top' => 'foto yang lebih gelap paling cocok, teks putih ada di atasnya',

@@ -184,6 +184,27 @@ function num_fmt(float $v): string
 }
 
 /** "1 listing" / "5 listings" (translated) */
+/**
+ * Picture for an area card: the photo chosen in Admin -> Areas, else the standard picture
+ * shipped in assets/img/areas/<slug>.jpg, else a photo from one of its listings.
+ */
+function area_img(array $a): string
+{
+    if (!empty($a['image'])) {
+        return thumb_url($a['image']);
+    }
+    if (is_file(ML_PUBLIC . '/assets/img/areas/' . $a['slug'] . '.jpg')) {
+        return asset('img/areas/' . $a['slug'] . '.jpg');
+    }
+    return !empty($a['cover']) ? thumb_url($a['cover']) : '';
+}
+
+/** "3 listings", or "Listings coming soon" while an area is still empty. */
+function area_count(int $n): string
+{
+    return $n > 0 ? n_listings($n) : t('Listings coming soon');
+}
+
 function n_listings(int $n): string
 {
     return $n . ' ' . t($n === 1 ? 'listing' : 'listings');

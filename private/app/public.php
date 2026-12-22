@@ -80,7 +80,9 @@ function ml_page_home(): void
         $typeCovers[$t] = ml_q("SELECT p.file FROM listings l JOIN photos p ON p.listing_id = l.id
             WHERE l.published = 1 AND l.type = ? ORDER BY l.featured DESC, l.created_at DESC, p.position LIMIT 1", [$t])->fetchColumn() ?: '';
     }
-    $areas = array_values(array_filter(ml_areas(true), fn($a) => (int) $a['cnt'] > 0));
+    // Areas with listings first; areas without listings still show (with their standard picture)
+    $areas = ml_areas(true);
+    usort($areas, fn($x, $y) => ((int) $y['cnt'] > 0) <=> ((int) $x['cnt'] > 0));
 
     // Two inside/extra photos (not covers) for the "why us" and owner sections
     $extra = ml_q("SELECT p.file FROM photos p JOIN listings l ON l.id = p.listing_id
