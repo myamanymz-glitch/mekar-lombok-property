@@ -81,6 +81,26 @@ function ml_json($data, int $code = 200): never
     exit;
 }
 
+/**
+ * Clears SiteGround's Dynamic Cache for this site (a PURGE request to the local
+ * cache server, the way SiteGround's own optimizer does it). Elsewhere it does nothing.
+ */
+function ml_purge_page_cache(): void
+{
+    $host = preg_replace('/^www\./', '', (string) parse_url(ml_origin(), PHP_URL_HOST));
+    if ($host === '' || $host === 'localhost' || filter_var($host, FILTER_VALIDATE_IP)) {
+        return;
+    }
+    $fp = @fsockopen('127.0.0.1', 80, $errno, $errstr, 2);
+    if (!$fp) {
+        return;
+    }
+    stream_set_timeout($fp, 3);
+    fwrite($fp, "PURGE /(.*) HTTP/1.0\r\nHost: {$host}\r\nConnection: Close\r\n\r\n");
+    fgets($fp);
+    fclose($fp);
+}
+
 function ml_admin_route(string $sub): void
 {
     ml_set_lang('en');
@@ -101,6 +121,11 @@ function ml_admin_route(string $sub): void
     ml_session_start();
     $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
     $hasAdmin = (int) ml_q('SELECT COUNT(*) FROM admins')->fetchColumn() > 0;
+
+    if ($isPost && csrf_ok()) {
+        // After any admin change, clear the host's page cache so the public site shows it at once.
+        register_shutdown_function('ml_purge_page_cache');
+    }
 
     if ($isPost && !csrf_ok()) {
         if (str_starts_with($sub, 'photos/')) {
