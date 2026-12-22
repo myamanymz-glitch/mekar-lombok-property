@@ -7,6 +7,13 @@ $demo = (int) ml_q('SELECT COUNT(*) FROM listings WHERE is_demo = 1')->fetchColu
 </div>
 
 <form method="post" action="<?= e(admin_url('settings')) ?>" enctype="multipart/form-data" class="settings">
+  <nav class="section-nav" aria-label="<?= e(at('Settings')) ?>">
+    <a href="#contact"><?= e(at("Contact")) ?></a>
+    <a href="#currency"><?= e(at("Currency")) ?></a>
+    <a href="#homepage"><?= e(at("Homepage")) ?></a>
+    <a href="#general"><?= e(at("Name & texts")) ?></a>
+    <a href="#social"><?= e(at('Social media')) ?></a>
+  </nav>
   <?= csrf_field() ?>
 
   <section class="card" id="contact">
@@ -45,15 +52,15 @@ $demo = (int) ml_q('SELECT COUNT(*) FROM listings WHERE is_demo = 1')->fetchColu
     <h2><?= e(at("Homepage")) ?></h2>
     <div class="hero-edit">
       <div class="hero-prev"><?php if ($s('hero_image')): ?><img src="<?= e(thumb_url($s('hero_image'))) ?>" alt=""><?php endif; ?></div>
-      <label class="f"><span><?= e(at("Big background picture")) ?> <em><?= e(at("wide landscape photo, at least 1920 px")) ?></em></span><input type="file" name="hero_upload" accept="image/*"></label>
+      <label class="f"><span><?= e(at("Big background picture")) ?> <em><?= e(at("wide landscape photo, at least 1920 px")) ?></em></span><span class="file-pick"><input type="file" name="hero_upload" accept="image/*"><svg class="ic"><use href="#a-upload"/></svg><b><?= e(at("Choose a photo")) ?></b><small><?= e(at("or drop it here")) ?></small></span></label>
     </div>
     <div class="hero-edit">
       <div class="hero-prev"><?php if ($s('why_image')): ?><img src="<?= e(thumb_url($s('why_image'))) ?>" alt=""><?php endif; ?></div>
-      <label class="f"><span><?= e(at("Second picture")) ?> <em><?= e(at("“Why us” section and About page")) ?></em></span><input type="file" name="why_upload" accept="image/*"></label>
+      <label class="f"><span><?= e(at("Second picture")) ?> <em><?= e(at("“Why us” section and About page")) ?></em></span><span class="file-pick"><input type="file" name="why_upload" accept="image/*"><svg class="ic"><use href="#a-upload"/></svg><b><?= e(at("Choose a photo")) ?></b><small><?= e(at("or drop it here")) ?></small></span></label>
     </div>
     <div class="hero-edit">
       <div class="hero-prev"><?php if ($s('cta_image')): ?><img src="<?= e(thumb_url($s('cta_image'))) ?>" alt=""><?php endif; ?></div>
-      <label class="f"><span><?= e(at("Bottom banner picture")) ?> <em><?= e(at("a darker photo works best, white text goes on top")) ?></em></span><input type="file" name="cta_upload" accept="image/*"></label>
+      <label class="f"><span><?= e(at("Bottom banner picture")) ?> <em><?= e(at("a darker photo works best, white text goes on top")) ?></em></span><span class="file-pick"><input type="file" name="cta_upload" accept="image/*"><svg class="ic"><use href="#a-upload"/></svg><b><?= e(at("Choose a photo")) ?></b><small><?= e(at("or drop it here")) ?></small></span></label>
     </div>
     <div class="row2">
       <label class="f"><span><?= e(at("Headline (English)")) ?></span><input type="text" name="hero_title_en" value="<?= e($s('hero_title_en')) ?>"></label>

@@ -16,7 +16,7 @@
       <label class="f"><span><?= e(at("Short intro (English)")) ?></span><textarea name="intro_en" rows="2"></textarea></label>
       <label class="f"><span><?= e(at("Short intro (Indonesian)")) ?></span><textarea name="intro_id" rows="2"></textarea></label>
     </div>
-    <label class="f"><span><?= e(at("Area photo")) ?> <em><?= e(at("optional, landscape photo of the place")) ?></em></span><input type="file" name="image_upload" accept="image/*"></label>
+    <label class="f"><span><?= e(at("Area photo")) ?> <em><?= e(at("optional, landscape photo of the place")) ?></em></span><span class="file-pick"><input type="file" name="image_upload" accept="image/*"><svg class="ic"><use href="#a-upload"/></svg><b><?= e(at("Choose a photo")) ?></b><small><?= e(at("or drop it here")) ?></small></span></label>
     <button class="btn btn-primary" type="submit"><?= e(at("Add area")) ?></button>
   </form>
 </div>
@@ -24,6 +24,7 @@
 <?php foreach ($areas as $a): ?>
 <details class="card area-item">
   <summary>
+    <span class="area-thumb"><?php if ($img = area_img($a)): ?><img src="<?= e($img) ?>" alt="" loading="lazy"><?php endif; ?></span>
     <strong><?= e($a['name']) ?></strong>
     <span class="muted"><?= e($a['region']) ?></span>
     <span class="pill pill-live"><?= e(at(':n live', [':n' => (int) $a['cnt']])) ?></span>
@@ -34,7 +35,7 @@
     <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
     <div class="hero-edit">
       <div class="hero-prev"><?php if ($img = area_img($a)): ?><img src="<?= e($img) ?>" alt=""><?php endif; ?></div>
-      <label class="f"><span><?= e(at("Area photo")) ?> <em><?= e(at("landscape photo of the place; leave empty to keep the current one")) ?></em></span><input type="file" name="image_upload" accept="image/*"></label>
+      <label class="f"><span><?= e(at("Area photo")) ?> <em><?= e(at("landscape photo of the place; leave empty to keep the current one")) ?></em></span><span class="file-pick"><input type="file" name="image_upload" accept="image/*"><svg class="ic"><use href="#a-upload"/></svg><b><?= e(at("Choose a photo")) ?></b><small><?= e(at("or drop it here")) ?></small></span></label>
     </div>
     <div class="row3">
       <label class="f"><span><?= e(at("Name *")) ?></span><input type="text" name="name" required value="<?= e($a['name']) ?>"></label>

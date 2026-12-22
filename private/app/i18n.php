@@ -356,7 +356,7 @@ function admin_date(string $datetime): string
 function ml_admin_js_strings(): array
 {
     $keys = ['Shown as “Price on request”', 'Short links have no coordinates. Open the link, then copy the long address from the browser bar.',
-        'Some photos are still uploading. Save anyway?', 'Delete photo', 'Upload failed', 'Delete this photo?', 'billion', 'million', 'You have unsaved changes', 'Photo order changed. Save to keep it.'];
+        'Some photos are still uploading. Save anyway?', 'Delete photo', 'Upload failed', 'Delete this photo?', 'billion', 'million', 'You have unsaved changes', 'Photo order changed. Save to keep it.', 'The photo could not be deleted. Please reload the page and try again.'];
     $out = [];
     foreach ($keys as $k) {
         $out[$k] = at($k);
@@ -556,6 +556,9 @@ function ml_admin_dict_id(): array
         'wide landscape photo, at least 1920 px' => 'foto lanskap lebar, minimal 1920 px',
         'Second picture' => 'Foto kedua',
         'Area photo' => 'Foto area',
+        'Choose a photo' => 'Pilih foto',
+        'The photo could not be deleted. Please reload the page and try again.' => 'Foto tidak bisa dihapus. Muat ulang halaman lalu coba lagi.',
+        'or drop it here' => 'atau tarik ke sini',
         'landscape photo of the place; leave empty to keep the current one' => 'foto lanskap tempat ini; kosongkan untuk tetap memakai foto sekarang',
         'optional, landscape photo of the place' => 'opsional, foto lanskap tempat ini',
         'The area photo is not a supported image.' => 'Foto area bukan gambar yang didukung.',

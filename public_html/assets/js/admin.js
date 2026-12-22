@@ -185,7 +185,10 @@
     if (!id) { tile.remove(); return; }
     if (!confirm(T('Delete this photo?'))) return;
     var fd = new FormData(); fd.append('csrf', ML.csrf); fd.append('id', id);
-    fetch(ML.base + '/admin/photos/delete', { method: 'POST', body: fd, credentials: 'same-origin' }).then(function () { tile.remove(); syncOrder(); });
+    tile.style.opacity = '.4';
+    fetch(ML.base + '/admin/photos/delete', { method: 'POST', body: fd, credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); tile.remove(); syncOrder(); })
+      .catch(function () { tile.style.opacity = ''; alert(T('The photo could not be deleted. Please reload the page and try again.')); });
   });
 
   // Drag to reorder
@@ -222,4 +225,39 @@
       input.value = out; input.focus(); input.select();
     });
   });
+})();
+
+/* Photo pickers (Settings, Areas): show the chosen file and a preview */
+(function () {
+  document.querySelectorAll('.file-pick').forEach(function (box) {
+    var input = box.querySelector('input[type=file]'), label = box.querySelector('b'), empty = label.textContent;
+    var prev = box.closest('.hero-edit') && box.closest('.hero-edit').querySelector('.hero-prev');
+    ['dragenter', 'dragover'].forEach(function (ev) { box.addEventListener(ev, function () { box.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { box.addEventListener(ev, function () { box.classList.remove('over'); }); });
+    input.addEventListener('change', function () {
+      var f = input.files && input.files[0];
+      label.textContent = f ? f.name : empty;
+      box.classList.toggle('chosen', !!f);
+      if (f && prev && /^image\//.test(f.type)) {
+        var img = prev.querySelector('img') || prev.appendChild(document.createElement('img'));
+        img.src = URL.createObjectURL(f); img.alt = '';
+      }
+    });
+  });
+})();
+
+/* Settings: highlight the section you are looking at in the menu */
+(function () {
+  var nav = document.querySelector('.section-nav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = {};
+  nav.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting || !links[en.target.id]) return;
+      nav.querySelectorAll('a.on').forEach(function (a) { a.classList.remove('on'); });
+      links[en.target.id].classList.add('on');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
 })();

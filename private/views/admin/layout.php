@@ -53,7 +53,7 @@ $current = match ($view) {
   <symbol id="a-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
   <symbol id="a-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
   <symbol id="a-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="a-bloom" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 29.5V14.5a10.5 10.5 0 0 1 21 0v15"/><path d="M3 29.5h26"/><path d="M9.5 25.5 13.6 17.6l2.4 4 2.4-4 4.1 7.9"/></g><circle cx="16" cy="11.2" r="1.9" fill="#B38B4D"/></symbol>
+  <symbol id="a-bloom" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 29.5V14.5a10.5 10.5 0 0 1 21 0v15"/><path d="M3 29.5h26"/><path d="M9.5 25.5 13.6 17.6l2.4 4 2.4-4 4.1 7.9"/></g><circle cx="16" cy="11.2" r="1.9" fill="#C8401F"/></symbol>
 </svg>
 
 <?php if ($user): ?>
