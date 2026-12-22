@@ -49,6 +49,8 @@ function ml_public_route(string $path): void
 function ml_render(string $view, array $vars, array $meta): void
 {
     header('Content-Type: text/html; charset=utf-8');
+    // Keep the host's page cache (SiteGround Dynamic Cache) from serving old pages after admin edits.
+    header('Cache-Control: private, no-cache');
     $content = ml_view($view, $vars);
     echo ml_view('layout', ['content' => $content, 'meta' => $meta, 'view' => $view]);
 }
