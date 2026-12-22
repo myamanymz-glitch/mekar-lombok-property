@@ -82,23 +82,16 @@ function ml_json($data, int $code = 200): never
 }
 
 /**
- * Clears SiteGround's Dynamic Cache for this site (a PURGE request to the local
- * cache server, the way SiteGround's own optimizer does it). Elsewhere it does nothing.
+ * Clears SiteGround's Dynamic Cache for the site's main domain with SiteGround's
+ * own command-line tool (tested on the live server 2026-12-22). Elsewhere it does nothing.
  */
 function ml_purge_page_cache(): void
 {
-    $host = preg_replace('/^www\./', '', (string) parse_url(ml_origin(), PHP_URL_HOST));
-    if ($host === '' || $host === 'localhost' || filter_var($host, FILTER_VALIDATE_IP)) {
+    $tool = '/usr/bin/site-tools-client';
+    if (!function_exists('exec') || !@is_executable($tool)) {
         return;
     }
-    $fp = @fsockopen('127.0.0.1', 80, $errno, $errstr, 2);
-    if (!$fp) {
-        return;
-    }
-    stream_set_timeout($fp, 3);
-    fwrite($fp, "PURGE /(.*) HTTP/1.0\r\nHost: {$host}\r\nConnection: Close\r\n\r\n");
-    fgets($fp);
-    fclose($fp);
+    @exec($tool . ' domain-all update id=1 flush_cache=1 > /dev/null 2>&1');
 }
 
 function ml_admin_route(string $sub): void
